@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101820">
+<title>FULL_PLANCH</title>
+<style>
+:root{--bg:#0d141b;--panel:#17232e;--panel2:#202f3b;--text:#f4f7fa;--muted:#b6c2cc;--green:#a3e635;--line:#30414e;--warn:#f6c76b}
+*{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{width:min(760px,100%);margin:auto;padding:18px 15px 48px}
+header{padding:18px 0 12px} .brand{font-size:clamp(2rem,9vw,3rem);font-weight:900;letter-spacing:-2px;line-height:1;color:var(--green)}
+.sub{color:var(--muted);margin-top:8px}.pill{display:inline-block;border:1px solid #536674;border-radius:99px;padding:4px 10px;font-size:.78rem;color:#dce7ed;margin:10px 5px 0 0}
+h2{font-size:1.35rem;margin:28px 0 12px} h3{margin:4px 0 8px;font-size:1.08rem}
+p{margin:7px 0;color:#e3eaf0}.muted{color:var(--muted)} .card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0}
+.hero{background:linear-gradient(145deg,#1d303b,#111b23);border:1px solid #3b505e;border-radius:22px;padding:20px;margin-top:12px}
+.hero h1{font-size:1.5rem;margin:0 0 6px}.hero p{color:var(--muted)}
+.placeholder{height:150px;border:1px dashed #718392;border-radius:14px;background:#111b23;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#c1ccd5;margin:12px 0;padding:12px}
+.placeholder strong{font-size:2rem;color:#a8b7c3}.placeholder small{color:#8fa0ad}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.stat{background:var(--panel2);border-radius:13px;padding:12px}.stat b{display:block;color:var(--green);font-size:1.3rem}
+button{border:0;border-radius:12px;padding:11px 14px;background:var(--green);color:#15200c;font-weight:800;font-size:.95rem;cursor:pointer}
+button.secondary{background:#2c3d49;color:var(--text);border:1px solid #526574}
+button:active{transform:scale(.98)} .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+ol,ul{padding-left:22px;margin:8px 0} li{padding:3px 0;color:#e6edf2}
+.tag{color:var(--green);font-weight:800;font-size:.78rem;text-transform:uppercase;letter-spacing:.7px}
+.exercise{scroll-margin-top:12px}.exercise .meta{display:flex;flex-wrap:wrap;gap:7px;margin:9px 0}.meta span{font-size:.8rem;background:#263743;border-radius:99px;padding:5px 9px;color:#dce6ec}
+details{border-top:1px solid var(--line);padding:10px 0} summary{font-weight:750;cursor:pointer}
+.notice{border-left:4px solid var(--warn);padding:10px 12px;background:#2b281e;border-radius:8px;color:#f5e8c8;margin:12px 0}
+.progressbar{height:10px;border-radius:99px;background:#34434e;overflow:hidden;margin:10px 0}.progressbar i{display:block;height:100%;width:0;background:var(--green);transition:width .2s}
+.check{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line)}input[type=checkbox]{width:20px;height:20px;accent-color:#a3e635;margin-top:3px}
+footer{color:#93a2ad;text-align:center;font-size:.82rem;padding:28px 0 0}
+@media(max-width:420px){main{padding:15px 12px 40px}.grid{grid-template-columns:1fr 1fr}.card{padding:14px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="brand">FULL_PLANCH</div>
+  <div class="sub">Tu camino hacia la Full Planche · desde cero y con buena técnica.</div>
+  <span class="pill">Principiante</span><span class="pill">Funciona sin conexión</span><span class="pill">Versión 0.1</span>
+</header>
+
+<section class="hero">
+  <h1>Entrena con cabeza. Progresa paso a paso.</h1>
+  <p>Una guía sencilla para desarrollar control corporal, fuerza básica y estabilidad antes de intentar habilidades avanzadas.</p>
+  <div class="grid">
+    <div class="stat"><b id="doneCount">0</b><span class="muted">ejercicios marcados</span></div>
+    <div class="stat"><b id="dayCount">2</b><span class="muted">días por semana</span></div>
+  </div>
+  <div class="actions">
+    <button onclick="document.getElementById('hoy').scrollIntoView()">Ver entrenamiento</button>
+    <button class="secondary" onclick="resetProgress()">Reiniciar progreso</button>
+  </div>
+</section>
+
+<section id="hoy">
+<h2>Tu plan semanal</h2>
+<div class="card">
+  <div class="tag">Lunes · Sesión A</div>
+  <h3>Base, hombros y control</h3>
+  <p>Haz esta sesión con calma. Deja siempre varias repeticiones posibles; no entrenes hasta agotarte.</p>
+  <div class="meta"><span>25–35 min aprox.</span><span>Descanso 60–90 s</span><span>Principiante</span></div>
+</div>
+<div class="card">
+  <div class="tag">Jueves · Sesión B</div>
+  <h3>Core, espalda y estabilidad</h3>
+  <p>Una sesión distinta para practicar control del tronco y equilibrio sin saltarte etapas.</p>
+  <div class="meta"><span>25–35 min aprox.</span><span>Descanso 60–90 s</span><span>Principiante</span></div>
+</div>
+<p class="muted">Deja al menos un día de recuperación entre sesiones. Si un día estás cansado, enfermo o tienes dolor, descansa.</p>
+</section>
+
+<h2>Antes de empezar: calentamiento</h2>
+<div class="card">
+  <div class="placeholder"><strong>＋</strong><b>Espacio reservado para foto del calentamiento</b><small>La imagen se añadirá más adelante.</small></div>
+  <p><b>Duración: 5–7 minutos.</b> Muévete suavemente, sin rebotes ni dolor.</p>
+  <ol>
+    <li><b>Marcha en el sitio — 60 segundos:</b> camina sin desplazarte, mueve los brazos y respira con normalidad.</li>
+    <li><b>Círculos de hombros — 10 hacia delante y 10 hacia atrás:</b> haz círculos pequeños y controlados.</li>
+    <li><b>Muñecas — 20–30 segundos:</b> junta las manos y haz círculos suaves; después abre y cierra los dedos.</li>
+    <li><b>Gato-vaca — 6 repeticiones:</b> ponte a cuatro apoyos; redondea suavemente la espalda y luego vuelve a una posición neutra, sin forzar el cuello.</li>
+    <li><b>Flexiones contra la pared — 8 repeticiones:</b> manos en la pared, cuerpo recto; acerca el pecho y empuja para volver.</li>
+  </ol>
+</div>
+
+<h2>Sesión A · Lunes</h2>
+<div class="card exercise" id="e1">
+  <div class="tag">Ejercicio 01 · Hombros</div><h3>Flexión escapular en la pared</h3>
+  <div class="placeholder"><strong>＋</strong><b>Espacio reservado para 1–2 fotos</b><small>Posición inicial y posición final.</small></div>
+  <p><b>¿Para qué sirve?</b> Para aprender a mover los omóplatos con control y preparar los hombros.</p>
+  <p><b>Cómo hacerlo:</b></p>
+  <ol>
+    <li>Párate frente a una pared, a una distancia cómoda.</li><li>Apoya las palmas a la altura de los hombros, un poco más separadas que el ancho de estos.</li><li>Estira los brazos sin bloquear los codos y mantén el cuerpo alineado.</li><li>Sin doblar los codos, deja que el pecho se acerque un poquito a la pared: los omóplatos se aproximan.</li><li>Empuja suavemente la pared y separa los omóplatos; la parte alta de la espalda se redondea ligeramente.</li><li>Vuelve al centro y repite despacio. No encorves la cintura.</li>
+  </ol>
+  <div class="meta"><span>2 series</span><span>8 repeticiones</span><span>Descanso 60 s</span></div>
+  <details><summary>Respiración y errores frecuentes</summary><p>Respira de forma natural; no aguantes el aire. Evita doblar los codos, encoger el cuello, arquear la espalda o hacer el movimiento rápido.</p></details>
+  <details><summary>Si me cuesta, ¿qué hago?</summary><p>Acércate más a la pared y reduce el recorrido. El movimiento debe ser cómodo y controlado.</p></details>
+  <label class="check"><input type="checkbox" data-ex="e1"> <span>Marcar como completado</span></label>
+</div>
+
+<div class="card exercise" id="e2">
+  <div class="tag">Ejercicio 02 · Empuje</div><h3>Flexión inclinada en una pared o superficie firme</h3>
+  <div class="placeholder"><strong>＋</strong><b>Espacio reservado para fotografía</b><small>Posición inicial y final.</small></div>
+  <p><b>¿Para qué sirve?</b> Para practicar el empuje con una dificultad que puedas controlar.</p>
+  <p><b>Cómo hacerlo:</b></p>
+  <ol>
+    <li>Empieza con las manos apoyadas en una pared. Si ya controlas esa versión, usa una superficie fija, estable y que no pueda deslizarse.</li><li>Coloca las manos aproximadamente al ancho de los hombros.</li><li>Da un pequeño paso hacia atrás y mantén el cuerpo recto, sin hundir la cintura.</li><li>Dobla los codos lentamente y acerca el pecho al apoyo.</li><li>Empuja el apoyo para regresar a la posición inicial.</li><li>Mantén el cuello relajado y el movimiento parejo.</li>
+  </ol>
+  <div class="meta"><span>2 series</span><span>6–8 repeticiones</span><span>Descanso 60–90 s</span></div>
+  <details><summary>Errores frecuentes</summary><p>No abras los codos exageradamente, no dejes caer la cadera y no rebotes al bajar. Usa la pared si la superficie inclinada resulta difícil.</p></details>
+  <label class="check"><input type="checkbox" data-ex="e2"> <span>Marcar como completado</span></label>
+</div>
+
+<div class="card exercise" id="e3">
+  <div class="tag">Ejercicio 03 · Abdomen</div><h3>Dead Bug básico</h3>
+  <div class="placeholder"><strong>＋</strong><b>Espacio reservado para fotografía</b><small>Posición inicial y movimiento.</small></div>
+  <p><b>¿Para qué sirve?</b> Para practicar estabilidad del tronco mientras mueves brazos y piernas.</p>
+  <p><b>Cómo hacerlo:</b></p>
+  <ol>
+    <li>Acuéstate boca arriba sobre una colchoneta o superficie cómoda.</li><li>Dobla las rodillas y apoya los pies en el suelo al principio; coloca las manos sobre el abdomen.</li><li>Aprieta suavemente el abdomen como si fueras a abrochar un pantalón, sin aguantar la respiración.</li><li>Desliza lentamente un talón alejándolo y luego tráelo de vuelta.</li><li>Alterna las piernas. Cuando controles esta versión, puedes levantar una pierna doblada y mover el brazo contrario sin arquear la espalda.</li></ol>
+  <div class="meta"><span>2 series</span><span>6 por lado</span><span>Descanso 60 s</span></div>
+  <details><summary>Errores frecuentes</summary><p>No aceleres, no arquees la espalda para ganar recorrido y no contengas el aire. Haz un movimiento más corto si pierdes el control.</p></details>
+  <label class="check"><input type="checkbox" data-ex="e3"> <span>Marcar como completado</span></label>
+</div>
+
+<div class="card exercise" id="e4">
+  <div class="tag">Ejercicio 04 · Piernas y cadera</div><h3>Puente de glúteos</h3>
+  <div class="placeholder"><strong>＋</strong><b>Espacio reservado para fotografía</b><small>Posición inicial y final.</small></div>
+  <p><b>¿Para qué sirve?</b> Para practicar control de la cadera y estabilidad del tronco.</p>
+  <p><b>Cómo hacerlo:</b></p>
+  <ol>
+    <li>Acuéstate boca arriba, dobla las rodillas y apoya los pies en el suelo separados al ancho de las caderas.</li><li>Deja los brazos a los lados del cuerpo.</li><li>Aprieta suavemente los glúteos y eleva la cadera hasta que hombros, cadera y rodillas formen una línea cómoda.</li><li>No arquees la zona lumbar ni empujes con el cuello.</li><li>Baja despacio hasta apoyar la cadera y repite.</li>
+  </ol>
+  <div class="meta"><span>2 series</span><span>10 repeticiones</span><span>Descanso 60 s</span></div>
+  <details><summary>Errores frecuentes</summary><p>No subas más alto de lo que puedes controlar, no abras ni juntes exageradamente las rodillas y no hagas rebotes.</p></details>
+  <label class="check"><input type="checkbox" data-ex="e4"> <span>Marcar como completado</span></label>
+</div>
+
+<h2>Sesión B · Jueves</h2>
+<div class="card exercise" id="e5">
+  <div class="tag">Ejercicio 05 · Coordinación</div><h3>Bird Dog</h3>
+  <div class="placeholder"><strong>＋</strong><b>Espacio reservado para fotografía</b><small>Posición inicial y extensión.</small></div>
+  <p><b>¿Para qué sirve?</b> Para aprender a mantener el tronco estable mientras mueves una pierna y el brazo contrario.</p>
+  <p><b>Cómo hacerlo:</b></p>
+  <ol><li>Ponte a cuatro apoyos: manos debajo de hombros y rodillas debajo de caderas.</li><li>Mira hacia el suelo para mantener el cuello cómodo.</li><li>Aprieta suavemente el abdomen.</li><li>Primero desliza una pierna hacia atrás manteniendo los dedos cerca del suelo; vuelve y cambia de pierna.</li><li>Cuando sea fácil, extiende una pierna y el brazo contrario solo hasta donde puedas mantener la espalda estable.</li><li>Regresa despacio y alterna los lados.</li></ol>
+  <div class="meta"><span>2 series</span><span>6 por lado</span><span>Descanso 60 s</span></div>
+  <details><summary>Errores frecuentes</summary><p>No gires la cadera, no levantes la pierna demasiado alto y no hundas la cintura. Haz primero la versión deslizando el pie.</p></details>
+  <label class="check"><input type="checkbox" data-ex="e5"> <span>Marcar como completado</span></label>
+</div>
+
+<div class="card exercise" id="e6">
+  <div class="tag">Ejercicio 06 · Abdomen</div><h3>Plancha con rodillas apoyadas</h3>
+  <div class="placeholder"><strong>＋</strong><b>Espacio reservado para fotografía</b><small>Vista lateral de la postura.</small></div>
+  <p><b>¿Para qué sirve?</b> Para practicar la tensión suave del abdomen y la alineación corporal.</p>
+  <p><b>Cómo hacerlo:</b></p>
+  <ol><li>Coloca los antebrazos en el suelo y las rodillas apoyadas sobre una colchoneta.</li><li>Alinea hombros y codos; deja las manos relajadas.</li><li>Lleva la cadera suavemente hacia delante hasta formar una línea cómoda desde la cabeza hasta las rodillas.</li><li>Mira al suelo, aprieta suavemente el abdomen y respira con normalidad.</li><li>Mantén la posición 10–15 segundos y descansa. Termina antes si pierdes la postura.</li></ol>
+  <div class="meta"><span>2 series</span><span>10–15 segundos</span><span>Descanso 60 s</span></div>
+  <details><summary>Errores frecuentes</summary><p>No aguantes la respiración, no dejes caer la cintura y no levantes demasiado la cadera. La calidad importa más que durar mucho.</p></details>
+  <label class="check"><input type="checkbox" data-ex="e6"> <span>Marcar como completado</span></label>
+</div>
+
+<div class="card">
+  <div class="tag">Final de la sesión</div><h3>Vuelta a la calma · 3–5 minutos</h3>
+  <ol><li>Camina despacio durante un minuto.</li><li>Sacude suavemente brazos y manos.</li><li>Haz respiraciones tranquilas.</li><li>Mueve hombros y muñecas suavemente, sin forzar estiramientos.</li></ol>
+</div>
+
+<h2>Tu progreso</h2>
+<div class="card">
+  <p><b id="progressText">0 de 6 ejercicios completados</b></p>
+  <div class="progressbar"><i id="progressFill"></i></div>
+  <p class="muted">El progreso se guarda en este dispositivo. Desmarcar un ejercicio también actualiza el contador.</p>
+  <div class="actions"><button class="secondary" onclick="window.print()">Imprimir / Guardar como PDF</button></div>
+</div>
+
+<div class="notice"><b>Seguridad:</b> esta app es una guía educativa, no sustituye a un entrenador presencial. Como estás empezando, practica con supervisión de un adulto o entrenador cualificado. No intentes todavía planche leans, tuck planche ni aguantes avanzados. No entrenes al fallo. Detente si aparece dolor, mareo o molestia en muñecas, hombros o espalda y coméntaselo a un adulto.</div>
+<footer>FULL_PLANCH · v0.1 · Hecha para aprender con paciencia y técnica.</footer>
+</main>
+<script>
+const boxes=[...document.querySelectorAll('input[data-ex]')];
+const KEY='full_planch_progress_v1';
+function load(){let saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}boxes.forEach(b=>b.checked=!!saved[b.dataset.ex]);update()}
+function update(){let n=boxes.filter(b=>b.checked).length;document.getElementById('doneCount').textContent=n;document.getElementById('progressText').textContent=`${n} de ${boxes.length} ejercicios completados`;document.getElementById('progressFill').style.width=(n/boxes.length*100)+'%';let s={};boxes.forEach(b=>s[b.dataset.ex]=b.checked);try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}}
+boxes.forEach(b=>b.addEventListener('change',update));
+function resetProgress(){if(confirm('¿Quieres borrar las marcas de progreso de este dispositivo?')){boxes.forEach(b=>b.checked=false);update()}}
+load();
+</script>
+</body></html>
